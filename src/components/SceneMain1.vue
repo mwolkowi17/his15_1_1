@@ -42,7 +42,7 @@ onMounted(async () => {
   await nextTick();
   storeSceneMain.addQuestionLevel1();
   await nextTick();
-  console.log("numer zestawu pytań: " + nrZetawuPytanScena1.value);
+  //console.log("numer zestawu pytań: " + nrZetawuPytanScena1.value);
   await nextTick();
   //console.log("kolekcja pytań" + storeSceneMain.kolekcjaPytan);
 });

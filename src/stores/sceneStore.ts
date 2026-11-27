@@ -67,9 +67,9 @@ export const useSceneStore = defineStore("storeScene1", () => {
 
   //metoda dodajaca losowo pytania
   async function addQuestionLevel1() {
-    console.log("kolekcja pytań store: " + kolekcjaPytan.value);
+    //console.log("kolekcja pytań store: " + kolekcjaPytan.value);
     storeKola.ifZablokowaneKola = false;
-    console.log("kola? " + storeKola.ifZablokowaneKola);
+    //console.log("kola? " + storeKola.ifZablokowaneKola);
     ifOdpowiedz1.value = true;
     ifOdpowiedz2.value = true;
     ifOdpowiedz3.value = true;
@@ -81,7 +81,7 @@ export const useSceneStore = defineStore("storeScene1", () => {
     let iloscElementowKolekcjiPytan = gameData.poziom1.length - nrKolejki.value;
     let pytanieNr: number;
     pytanieNr = metodyPomocnicze.wybierzPytanie(iloscElementowKolekcjiPytan);
-    console.log("wyswietlane pytanie:" + pytanieNr);
+    //console.log("wyswietlane pytanie:" + pytanieNr);
 
     await nextTick();
     nrKolejki.value++;
@@ -99,36 +99,36 @@ export const useSceneStore = defineStore("storeScene1", () => {
     }
     const result = kolekcjaPytan.value.filter(pytanieNrindex);
     kolekcjaPytan.value = result;
-    console.log(kolekcjaPytan.value);
+    //console.log(kolekcjaPytan.value);
     await nextTick();
-    console.log("oczekiwana odpowiedz:" + nrOdpowiedziDobrej.value);
+    //console.log("oczekiwana odpowiedz:" + nrOdpowiedziDobrej.value);
     ifZablokowanaOdpowiedz.value = false;
     //to tylko informacyjne w wer developerskiej, na produkcji usunąć
     if (nrKolejki.value === 5) {
-      console.log("koniec etapu1");
+      // console.log("koniec etapu1");
     }
   }
 
   //sprawdzanie odpoiwedzi
   function sprawdzOdpowiedz(nrWybranegoPytania: number) {
     storeKola.ifSkorzystałZKola = false;
-    console.log("wybrana odpowiedz:" + nrWybranegoPytania);
+    //console.log("wybrana odpowiedz:" + nrWybranegoPytania);
     if (
       metodyPomocnicze.sprawdzOdpowiedz(
         nrWybranegoPytania,
-        nrOdpowiedziDobrej.value
+        nrOdpowiedziDobrej.value,
       ) === true
     ) {
-      console.log("prawidłowa odpowiedz");
+      //console.log("prawidłowa odpowiedz");
       ifPrawidlowaOdpowiedz.value = true;
     }
     if (
       metodyPomocnicze.sprawdzOdpowiedz(
         nrWybranegoPytania,
-        nrOdpowiedziDobrej.value
+        nrOdpowiedziDobrej.value,
       ) === false
     ) {
-      console.log("zła odpowiedz");
+      //console.log("zła odpowiedz");
       ifZlaOdpowiedz.value = true;
     }
   }
@@ -203,7 +203,7 @@ export const useSceneStore = defineStore("storeScene1", () => {
     nrKolejki.value = 0;
     await nextTick();
     kolekcjaPytan.value = gameData.poziom1;
-    console.log(kolekcjaPytan.value);
+    //console.log(kolekcjaPytan.value);
   }
 
   return {
